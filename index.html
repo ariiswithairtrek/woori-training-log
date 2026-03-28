@@ -700,8 +700,10 @@
               <span class="log-date">${formatDate(log.Date)}</span>
               <span class="log-timestamp">${formatTimestamp(log.Timestamp)}</span>
             </div>
-            <button class="btn btn-ghost edit-btn" data-row="${log._row}">✏ Edit</button>
+            <div style="display:flex;gap:6px">
+              <button class="btn btn-ghost edit-btn" data-row="${log._row}">✏ Edit</button>
               <button class="btn btn-danger-ghost delete-btn" data-row="${log._row}">🗑 Delete</button>
+            </div>
           </div>
           <div class="log-card-body">
             <div class="log-fields">
