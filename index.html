@@ -163,6 +163,17 @@
 
     .btn-ghost:hover { background: rgba(255,255,255,0.13); color: var(--white); }
 
+    .btn-danger-ghost {
+      background: transparent;
+      color: var(--danger);
+      border: 1px solid rgba(248,113,113,0.25);
+      font-size: 0.78rem;
+      padding: 5px 12px;
+      font-weight: 500;
+    }
+
+    .btn-danger-ghost:hover { background: var(--danger-bg); border-color: var(--danger); }
+
     /* ── Log cards ── */
     .log-card {
       background: var(--navy-700);
@@ -690,6 +701,7 @@
               <span class="log-timestamp">${formatTimestamp(log.Timestamp)}</span>
             </div>
             <button class="btn btn-ghost edit-btn" data-row="${log._row}">✏ Edit</button>
+              <button class="btn btn-danger-ghost delete-btn" data-row="${log._row}">🗑 Delete</button>
           </div>
           <div class="log-card-body">
             <div class="log-fields">
@@ -702,6 +714,9 @@
     }).join('');
     c.querySelectorAll('.edit-btn').forEach(btn => {
       btn.addEventListener('click', () => openEditModal(parseInt(btn.dataset.row)));
+    });
+    c.querySelectorAll('.delete-btn').forEach(btn => {
+      btn.addEventListener('click', () => confirmDelete(parseInt(btn.dataset.row)));
     });
   }
 
@@ -765,6 +780,21 @@
   }
 
   function closeModal() { document.getElementById('modalOverlay').classList.remove('open'); }
+
+  async function confirmDelete(row) {
+    const log = allLogs.find(l => l._row === row);
+    if (!log) return;
+    const label = formatDate(log.Date) + (log.Logger ? ' · ' + log.Logger : '');
+    if (!confirm(`Delete entry: "${label}"?\n\nThis cannot be undone.`)) return;
+
+    try {
+      await apiGet({ action: 'deleteLog', _row: row });
+      showToast('🗑 Entry deleted');
+      await loadAll();
+    } catch (err) {
+      alert('⚠️ Delete failed: ' + err.message);
+    }
+  }
 
   async function saveEntry() {
     const btn    = document.getElementById('modalSave');
