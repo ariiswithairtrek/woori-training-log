@@ -5,291 +5,242 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Woori's Training Log</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
-    /* ─── Variables ─── */
     :root {
-      --cream:    #FAF6EF;
-      --paper:    #FFFFFF;
-      --green:    #2C4A30;
-      --green-lt: #3D6142;
-      --amber:    #B8732A;
-      --amber-lt: #D4924E;
-      --text:     #2A2218;
-      --muted:    #7A6E63;
-      --border:   #E2D9CE;
-      --shadow:   rgba(44,74,48,0.10);
-      --great:    #2C6B3A;
-      --great-bg: #EBF5EC;
-      --bad:      #8B2A2A;
-      --bad-bg:   #F8ECEC;
-      --mid:      #7A5A00;
-      --mid-bg:   #FBF5E0;
+      --navy-900: #0A0F1E;
+      --navy-800: #0E1628;
+      --navy-700: #141E35;
+      --navy-600: #1B2845;
+      --navy-500: #243258;
+      --navy-400: #2E3F6E;
+      --accent:   #4F8EF7;
+      --accent-2: #7EB8FF;
+      --white:    #FFFFFF;
+      --white-70: rgba(255,255,255,0.70);
+      --white-40: rgba(255,255,255,0.40);
+      --white-15: rgba(255,255,255,0.08);
+      --white-08: rgba(255,255,255,0.05);
+      --border:   rgba(255,255,255,0.10);
+      --border-2: rgba(255,255,255,0.06);
+      --chris:    #3DD68C;
+      --chris-bg: rgba(61,214,140,0.12);
+      --vivian:   #C084FC;
+      --vivian-bg:rgba(192,132,252,0.12);
+      --good:     #3DD68C;
+      --good-bg:  rgba(61,214,140,0.10);
+      --warn:     #FACC15;
+      --warn-bg:  rgba(250,204,21,0.10);
+      --danger:   #F87171;
+      --danger-bg:rgba(248,113,113,0.10);
+      --radius:   12px;
     }
 
-    /* ─── Reset ─── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
 
     body {
-      font-family: 'Lora', Georgia, serif;
-      background: var(--cream);
-      color: var(--text);
+      font-family: 'DM Sans', system-ui, sans-serif;
+      background: var(--navy-900);
+      color: var(--white);
       min-height: 100vh;
-      line-height: 1.7;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* ─── Header ─── */
+    /* ── Header ── */
     header {
-      background: var(--green);
-      color: #fff;
-      padding: 28px 24px 24px;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    header::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(ellipse at top left, rgba(255,255,255,0.06) 0%, transparent 60%),
-                  radial-gradient(ellipse at bottom right, rgba(0,0,0,0.15) 0%, transparent 60%);
-      pointer-events: none;
-    }
-
-    .header-paw {
-      font-size: 2rem;
-      display: block;
-      margin-bottom: 4px;
-      animation: pawBounce 2.4s ease-in-out infinite;
-    }
-
-    @keyframes pawBounce {
-      0%,100% { transform: translateY(0); }
-      50%      { transform: translateY(-5px); }
-    }
-
-    header h1 {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(1.6rem, 4vw, 2.4rem);
-      font-weight: 700;
-      letter-spacing: 0.02em;
-    }
-
-    header p {
-      font-family: 'Lora', serif;
-      font-style: italic;
-      font-size: 0.95rem;
-      opacity: 0.8;
-      margin-top: 4px;
-    }
-
-    /* ─── Tabs ─── */
-    .tabs {
-      display: flex;
-      gap: 0;
-      background: var(--green);
-      padding: 0 16px;
-      border-bottom: 3px solid var(--amber);
-    }
-
-    .tab-btn {
-      font-family: 'Lora', serif;
-      font-size: 0.9rem;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      padding: 12px 20px;
-      background: none;
-      border: none;
-      color: rgba(255,255,255,0.65);
-      cursor: pointer;
-      transition: color 0.2s, background 0.2s;
-      border-radius: 4px 4px 0 0;
-      position: relative;
-    }
-
-    .tab-btn:hover  { color: #fff; }
-
-    .tab-btn.active {
-      color: #fff;
-      background: rgba(255,255,255,0.12);
-    }
-
-    .tab-btn.active::after {
-      content: '';
-      position: absolute;
-      bottom: -3px;
-      left: 0; right: 0;
-      height: 3px;
-      background: var(--amber);
-    }
-
-    /* ─── Main content ─── */
-    main { max-width: 820px; margin: 0 auto; padding: 28px 16px 60px; }
-
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
-
-    /* ─── Section heading ─── */
-    .section-header {
+      background: var(--navy-800);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 20px;
+      height: 64px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header-paw { font-size: 1.4rem; line-height: 1; }
+
+    .header-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .header-sub {
+      font-size: 0.75rem;
+      color: var(--white-40);
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      margin-top: 1px;
+    }
+
+    /* ── Tabs ── */
+    .tabs { display: flex; gap: 4px; }
+
+    .tab-btn {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 7px 14px;
+      background: none;
+      border: none;
+      color: var(--white-40);
+      cursor: pointer;
+      border-radius: 8px;
+      transition: color 0.15s, background 0.15s;
+    }
+
+    .tab-btn:hover  { color: var(--white-70); background: var(--white-15); }
+    .tab-btn.active { color: var(--white);    background: var(--white-15); }
+
+    /* ── Main ── */
+    main { max-width: 840px; margin: 0 auto; padding: 32px 20px 80px; }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeUp 0.2s ease; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
       flex-wrap: wrap;
       gap: 12px;
     }
 
-    .section-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.4rem;
-      font-weight: 600;
-      color: var(--green);
+    .page-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
     }
 
-    /* ─── Button ─── */
+    /* ── Buttons ── */
     .btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-family: 'Lora', serif;
-      font-size: 0.88rem;
-      font-weight: 500;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
       padding: 9px 18px;
-      border-radius: 6px;
+      border-radius: 9px;
       border: none;
       cursor: pointer;
-      transition: all 0.18s;
+      transition: all 0.15s;
     }
 
-    .btn-primary {
-      background: var(--amber);
-      color: #fff;
-    }
-
+    .btn-primary { background: var(--accent); color: #fff; }
     .btn-primary:hover {
-      background: var(--amber-lt);
+      background: var(--accent-2);
       transform: translateY(-1px);
-      box-shadow: 0 4px 12px rgba(184,115,42,0.3);
+      box-shadow: 0 6px 20px rgba(79,142,247,0.35);
     }
 
-    .btn-secondary {
-      background: transparent;
-      color: var(--muted);
+    .btn-ghost {
+      background: var(--white-15);
+      color: var(--white-70);
       border: 1px solid var(--border);
-      font-size: 0.82rem;
-      padding: 6px 12px;
+      font-size: 0.78rem;
+      padding: 5px 12px;
+      font-weight: 500;
     }
 
-    .btn-secondary:hover { background: var(--border); color: var(--text); }
+    .btn-ghost:hover { background: rgba(255,255,255,0.13); color: var(--white); }
 
-    .btn-danger {
-      background: transparent;
-      color: var(--bad);
-      border: 1px solid rgba(139,42,42,0.25);
-      font-size: 0.82rem;
-      padding: 6px 12px;
-    }
-
-    .btn-danger:hover { background: var(--bad-bg); }
-
-    /* ─── Log entry card ─── */
+    /* ── Log cards ── */
     .log-card {
-      background: var(--paper);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      margin-bottom: 16px;
+      background: var(--navy-700);
+      border: 1px solid var(--border-2);
+      border-radius: var(--radius);
+      margin-bottom: 12px;
       overflow: hidden;
-      box-shadow: 0 2px 10px var(--shadow);
-      transition: box-shadow 0.2s;
+      transition: border-color 0.2s, transform 0.15s;
     }
 
-    .log-card:hover { box-shadow: 0 4px 18px var(--shadow); }
+    .log-card:hover { border-color: var(--border); transform: translateY(-1px); }
 
     .log-card-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 13px 16px 10px;
-      border-bottom: 1px solid var(--border);
+      padding: 14px 16px 12px;
+      border-bottom: 1px solid var(--border-2);
       flex-wrap: wrap;
       gap: 8px;
     }
 
-    .log-meta {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .log-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
     .logger-badge {
-      font-family: 'Lora', serif;
-      font-size: 0.78rem;
-      font-weight: 500;
+      font-size: 0.7rem;
+      font-weight: 700;
       padding: 3px 10px;
       border-radius: 20px;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
     }
 
-    .logger-badge.chris  { background: #E8F0E8; color: var(--green); border: 1px solid #BDD4BD; }
-    .logger-badge.vivian { background: #F0E8F0; color: #5A2D82; border: 1px solid #D4BDD4; }
+    .logger-badge.chris  { background: var(--chris-bg);  color: var(--chris); }
+    .logger-badge.vivian { background: var(--vivian-bg); color: var(--vivian); }
 
-    .log-date {
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: var(--text);
-    }
+    .log-date { font-size: 0.9rem; font-weight: 600; }
 
     .log-timestamp {
-      font-size: 0.78rem;
-      color: var(--muted);
-      font-style: italic;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--white-40);
     }
-
-    .log-card-actions { display: flex; gap: 6px; }
 
     .log-card-body { padding: 14px 16px 16px; }
 
-    .log-fields {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 10px;
-      margin-bottom: 12px;
-    }
+    .log-fields { display: flex; gap: 24px; margin-bottom: 12px; flex-wrap: wrap; }
 
     .log-field label {
       display: block;
-      font-size: 0.72rem;
+      font-size: 0.67rem;
+      font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      margin-bottom: 2px;
+      letter-spacing: 0.1em;
+      color: var(--white-40);
+      margin-bottom: 3px;
     }
 
-    .log-field span {
-      font-size: 0.92rem;
-      color: var(--text);
-    }
+    .log-field span { font-size: 0.88rem; color: var(--white-70); }
 
     .log-notes {
-      background: var(--cream);
-      border-radius: 6px;
+      background: var(--navy-600);
+      border-radius: 8px;
       padding: 12px 14px;
-      font-size: 0.93rem;
+      font-size: 0.88rem;
       line-height: 1.75;
-      color: var(--text);
+      color: var(--white-70);
       white-space: pre-wrap;
-      border-left: 3px solid var(--border);
+      border-left: 3px solid var(--accent);
     }
 
-    /* ─── Entry form (modal overlay) ─── */
+    /* ── Modal ── */
     .modal-overlay {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.45);
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(4px);
       z-index: 100;
       align-items: center;
       justify-content: center;
@@ -299,310 +250,298 @@
     .modal-overlay.open { display: flex; }
 
     .modal {
-      background: var(--paper);
-      border-radius: 12px;
+      background: var(--navy-700);
+      border: 1px solid var(--border);
+      border-radius: 16px;
       width: 100%;
-      max-width: 600px;
-      max-height: 90vh;
+      max-width: 580px;
+      max-height: 92vh;
       overflow-y: auto;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-      animation: modalIn 0.22s ease;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.6);
+      animation: modalIn 0.2s ease;
     }
 
     @keyframes modalIn {
-      from { opacity: 0; transform: scale(0.96) translateY(10px); }
-      to   { opacity: 1; transform: scale(1)    translateY(0);    }
+      from { opacity: 0; transform: scale(0.96) translateY(12px); }
+      to   { opacity: 1; transform: scale(1)    translateY(0); }
     }
 
     .modal-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 18px 20px 14px;
-      border-bottom: 1px solid var(--border);
+      padding: 20px 22px 16px;
+      border-bottom: 1px solid var(--border-2);
     }
 
-    .modal-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.2rem;
-      font-weight: 600;
-      color: var(--green);
-    }
+    .modal-title { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; }
 
     .modal-close {
-      background: none;
+      background: var(--white-15);
       border: none;
-      font-size: 1.4rem;
-      line-height: 1;
-      color: var(--muted);
+      color: var(--white-70);
+      font-size: 1rem;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
       cursor: pointer;
-      padding: 2px 6px;
-      border-radius: 4px;
-      transition: background 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s, color 0.15s;
     }
 
-    .modal-close:hover { background: var(--border); }
+    .modal-close:hover { background: var(--danger-bg); color: var(--danger); }
 
-    .modal-body { padding: 20px; }
+    .modal-body { padding: 20px 22px; }
 
     .form-group { margin-bottom: 16px; }
 
     .form-group label {
       display: block;
-      font-size: 0.82rem;
-      font-weight: 500;
+      font-size: 0.73rem;
+      font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.07em;
-      color: var(--green);
-      margin-bottom: 6px;
+      letter-spacing: 0.08em;
+      color: var(--white-40);
+      margin-bottom: 7px;
     }
 
     .form-group input,
     .form-group select,
     .form-group textarea {
       width: 100%;
-      font-family: 'Lora', serif;
-      font-size: 0.95rem;
-      color: var(--text);
-      background: var(--cream);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.92rem;
+      color: var(--white);
+      background: var(--navy-600);
       border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 9px 12px;
+      border-radius: 9px;
+      padding: 10px 13px;
       transition: border-color 0.15s, box-shadow 0.15s;
       outline: none;
     }
 
+    .form-group select option { background: var(--navy-600); }
+
     .form-group input:focus,
     .form-group select:focus,
     .form-group textarea:focus {
-      border-color: var(--green-lt);
-      box-shadow: 0 0 0 3px rgba(44,74,48,0.1);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(79,142,247,0.15);
     }
 
-    .form-group textarea { resize: vertical; min-height: 130px; line-height: 1.6; }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: var(--white-40); }
 
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
+    .form-group textarea { resize: vertical; min-height: 130px; line-height: 1.65; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
     .modal-footer {
       display: flex;
       justify-content: flex-end;
       gap: 10px;
-      padding: 14px 20px 18px;
-      border-top: 1px solid var(--border);
+      padding: 14px 22px 20px;
+      border-top: 1px solid var(--border-2);
     }
 
-    /* ─── Profile tab ─── */
+    /* ── Profile ── */
     .profile-card {
-      background: var(--paper);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 20px 24px;
-      margin-bottom: 20px;
-      box-shadow: 0 2px 10px var(--shadow);
+      background: var(--navy-700);
+      border: 1px solid var(--border-2);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 14px;
     }
 
     .profile-card h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.15rem;
-      font-weight: 600;
-      color: var(--green);
-      margin-bottom: 14px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 16px;
       padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--border-2);
     }
 
     .profile-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 10px 20px;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px 24px;
     }
 
     .profile-item label {
       display: block;
-      font-size: 0.72rem;
+      font-size: 0.67rem;
+      font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      margin-bottom: 2px;
+      letter-spacing: 0.09em;
+      color: var(--white-40);
+      margin-bottom: 3px;
     }
 
-    .profile-item span {
-      font-size: 0.92rem;
-    }
+    .profile-item span { font-size: 0.9rem; color: var(--white-70); }
 
-    /* ─── Skills table ─── */
-    .skills-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.92rem;
-    }
+    /* ── Skills table ── */
+    .skills-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
 
     .skills-table th {
       text-align: left;
-      font-size: 0.75rem;
+      font-size: 0.67rem;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      padding: 8px 12px;
-      border-bottom: 2px solid var(--border);
+      letter-spacing: 0.09em;
+      color: var(--white-40);
+      padding: 0 12px 10px;
+      border-bottom: 1px solid var(--border-2);
     }
 
     .skills-table td {
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border);
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border-2);
+      color: var(--white-70);
     }
 
     .skills-table tr:last-child td { border-bottom: none; }
+    .skill-solid-y        { color: var(--good)  !important; font-weight: 600; }
+    .skill-solid-progress { color: var(--warn)  !important; font-style: italic; }
 
-    .skill-solid-y         { color: var(--great); font-weight: 600; }
-    .skill-solid-progress  { color: var(--mid);   font-style: italic; }
+    /* ── Notes list ── */
+    .notes-list { list-style: none; }
 
-    /* ─── Empty state ─── */
-    .empty-state {
-      text-align: center;
-      padding: 48px 20px;
-      color: var(--muted);
+    .notes-list li {
+      display: flex;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border-2);
+      font-size: 0.9rem;
+      color: var(--white-70);
+      line-height: 1.55;
     }
 
-    .empty-state .icon { font-size: 3rem; display: block; margin-bottom: 10px; }
-    .empty-state p { font-style: italic; }
+    .notes-list li:last-child { border-bottom: none; }
+    .notes-list li::before { content: '—'; color: var(--accent); font-weight: 700; flex-shrink: 0; }
 
-    /* ─── Loading / error ─── */
-    .status-bar {
-      font-size: 0.85rem;
-      font-style: italic;
-      padding: 8px 14px;
-      border-radius: 6px;
-      margin-bottom: 16px;
+    /* ── Empty state ── */
+    .empty-state { text-align: center; padding: 56px 20px; color: var(--white-40); }
+    .empty-state .icon { font-size: 2.6rem; display: block; margin-bottom: 10px; }
+    .empty-state p { font-size: 0.9rem; }
+
+    /* ── Status ── */
+    .status-bar { font-size: 0.84rem; padding: 10px 14px; border-radius: 9px; margin-bottom: 18px; display: none; }
+    .status-bar.loading { display: block; background: var(--warn-bg);   color: var(--warn);   border: 1px solid rgba(250,204,21,0.2); }
+    .status-bar.error   { display: block; background: var(--danger-bg); color: var(--danger); border: 1px solid rgba(248,113,113,0.2); }
+
+    /* ── Config notice ── */
+    .config-notice {
+      background: rgba(250,204,21,0.07);
+      border: 1px solid rgba(250,204,21,0.2);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 24px;
+      font-size: 0.87rem;
+      color: var(--warn);
       display: none;
     }
 
-    .status-bar.loading {
-      display: block;
-      background: var(--mid-bg);
-      color: var(--mid);
-      border: 1px solid #E0CF8A;
+    .config-notice strong { display: block; margin-bottom: 4px; }
+    .config-notice code {
+      background: rgba(255,255,255,0.1);
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.82rem;
     }
 
-    .status-bar.error {
-      display: block;
-      background: var(--bad-bg);
-      color: var(--bad);
-      border: 1px solid #DDB0B0;
-    }
-
-    /* ─── Toast notification ─── */
+    /* ── Toast ── */
     .toast {
       position: fixed;
-      bottom: 24px;
+      bottom: 28px;
       left: 50%;
-      transform: translateX(-50%) translateY(80px);
-      background: var(--green);
-      color: #fff;
-      font-family: 'Lora', serif;
-      font-size: 0.9rem;
+      transform: translateX(-50%) translateY(70px);
+      background: var(--navy-500);
+      color: var(--white);
+      border: 1px solid var(--border);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.87rem;
+      font-weight: 500;
       padding: 11px 22px;
       border-radius: 30px;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.4);
       z-index: 200;
       opacity: 0;
-      transition: opacity 0.25s, transform 0.25s;
+      transition: opacity 0.22s, transform 0.22s;
       pointer-events: none;
     }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    /* ─── Config notice ─── */
-    .config-notice {
-      background: #FFF8E6;
-      border: 1px solid #E8C96A;
-      border-radius: 8px;
-      padding: 14px 18px;
-      margin-bottom: 24px;
-      font-size: 0.88rem;
-      color: #5A4200;
-      display: none;
-    }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 3px; }
 
-    .config-notice strong { display: block; margin-bottom: 4px; font-size: 0.92rem; }
-    .config-notice code {
-      background: rgba(0,0,0,0.07);
-      padding: 1px 5px;
-      border-radius: 3px;
-      font-size: 0.85rem;
-    }
-
-    /* ─── Responsive ─── */
     @media (max-width: 500px) {
       .form-row { grid-template-columns: 1fr; }
-      .log-fields { grid-template-columns: 1fr 1fr; }
+      header { padding: 0 16px; }
+      .header-sub { display: none; }
     }
   </style>
 </head>
 <body>
 
-<!-- ══════════ HEADER ══════════ -->
 <header>
-  <span class="header-paw">🐾</span>
-  <h1>Woori's Training Log</h1>
-  <p>Leash Skills &amp; Reactivity Training — NYC Prep</p>
+  <div class="header-left">
+    <span class="header-paw">🐾</span>
+    <div>
+      <div class="header-title">Woori's Training Log</div>
+      <div class="header-sub">Leash Skills &amp; Reactivity · NYC Prep</div>
+    </div>
+  </div>
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="log">Training Log</button>
+    <button class="tab-btn"        data-tab="profile">Profile</button>
+  </nav>
 </header>
 
-<!-- ══════════ TABS ══════════ -->
-<nav class="tabs">
-  <button class="tab-btn active" data-tab="log">📋 Training Log</button>
-  <button class="tab-btn"        data-tab="profile">🐕 Woori's Profile</button>
-</nav>
-
-<!-- ══════════ MAIN ══════════ -->
 <main>
-
-  <!-- Config notice (shown when URL not set) -->
   <div class="config-notice" id="configNotice">
     <strong>⚠️ Setup needed</strong>
-    Open <code>index.html</code> in a text editor and replace <code>YOUR_APPS_SCRIPT_URL_HERE</code>
-    with your deployed Apps Script URL. See <code>README.md</code> for instructions.
+    Open <code>index.html</code> and replace <code>YOUR_APPS_SCRIPT_URL_HERE</code> with your deployed Apps Script URL. See <code>README.md</code>.
   </div>
 
-  <!-- ── LOG TAB ── -->
+  <!-- LOG TAB -->
   <section class="tab-panel active" id="tab-log">
-    <div class="section-header">
-      <h2 class="section-title">Daily Training Entries</h2>
+    <div class="page-header">
+      <h1 class="page-title">Training Entries</h1>
       <button class="btn btn-primary" id="addEntryBtn">+ Add Entry</button>
     </div>
-
     <div class="status-bar" id="logStatus"></div>
     <div id="logEntries"></div>
   </section>
 
-  <!-- ── PROFILE TAB ── -->
+  <!-- PROFILE TAB -->
   <section class="tab-panel" id="tab-profile">
     <div class="status-bar" id="profileStatus"></div>
 
     <div class="profile-card" id="profileCard">
-      <h2>🐶 Dog Profile</h2>
+      <h2>Dog Profile</h2>
       <div class="profile-grid" id="profileGrid">
         <div class="empty-state"><span class="icon">⏳</span><p>Loading…</p></div>
       </div>
     </div>
 
     <div class="profile-card" id="skillsCard">
-      <h2>✅ Current Skill Levels</h2>
+      <h2>Current Skill Levels</h2>
       <div id="skillsTable">
         <div class="empty-state"><span class="icon">⏳</span><p>Loading…</p></div>
       </div>
     </div>
 
     <div class="profile-card">
-      <h2>📝 Background Notes</h2>
-      <ul style="padding-left:18px; line-height:2;">
+      <h2>Background Notes</h2>
+      <ul class="notes-list">
         <li>Woori attends daycare regularly — well socialised with other dogs in group settings.</li>
         <li>Reactivity is impulse-control based (excitement / arousal), not fear or aggression.</li>
         <li>Known trigger: dogs approaching on leash; enclosed dog park with other dogs present.</li>
@@ -611,15 +550,14 @@
       </ul>
     </div>
   </section>
-
 </main>
 
-<!-- ══════════ ADD / EDIT MODAL ══════════ -->
+<!-- MODAL -->
 <div class="modal-overlay" id="modalOverlay">
   <div class="modal">
     <div class="modal-header">
       <span class="modal-title" id="modalTitle">Add Entry</span>
-      <button class="modal-close" id="modalClose">&times;</button>
+      <button class="modal-close" id="modalClose">✕</button>
     </div>
     <div class="modal-body">
       <div class="form-row">
@@ -651,43 +589,31 @@
       </div>
     </div>
     <div class="modal-footer">
-      <button class="btn btn-secondary" id="modalCancel">Cancel</button>
-      <button class="btn btn-primary"   id="modalSave">Save Entry</button>
+      <button class="btn btn-ghost"   id="modalCancel">Cancel</button>
+      <button class="btn btn-primary" id="modalSave">Save Entry</button>
     </div>
   </div>
 </div>
 
-<!-- ══════════ TOAST ══════════ -->
 <div class="toast" id="toast"></div>
 
-<!-- ══════════ SCRIPT ══════════ -->
 <script>
-  // ─────────────────────────────────────────────
-  //  CONFIG — replace with your Apps Script URL
-  // ─────────────────────────────────────────────
   const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwQfwMZGT5Gi-9gpDMO69Ck3BwVHtBYg7KqXW9jN9wz3SXHwlRWMk7gSbsw3inGKBdB/exec';
 
-  // ─── State ───────────────────────────────────
   let allLogs    = [];
-  let editingRow = null;   // _row value when editing
+  let editingRow = null;
 
-  // ─── Helpers ─────────────────────────────────
-  function today() {
-    return new Date().toISOString().split('T')[0];
-  }
+  function today() { return new Date().toISOString().split('T')[0]; }
 
   function formatDate(iso) {
     if (!iso) return '—';
-    // Accept both ISO date strings and date objects serialised from Sheets
     const d = new Date(iso + (iso.includes('T') ? '' : 'T12:00:00'));
     return d.toLocaleDateString('en-US', { weekday:'short', year:'numeric', month:'short', day:'numeric' });
   }
 
   function formatTimestamp(iso) {
     if (!iso) return '';
-    const d = new Date(iso);
-    return d.toLocaleString('en-US', { month:'short', day:'numeric', year:'numeric',
-                                       hour:'numeric', minute:'2-digit', hour12:true });
+    return new Date(iso).toLocaleString('en-US', { month:'short', day:'numeric', year:'numeric', hour:'numeric', minute:'2-digit', hour12:true });
   }
 
   function showToast(msg) {
@@ -703,208 +629,145 @@
     el.textContent = msg;
   }
 
-  function clearStatus(id) {
-    const el = document.getElementById(id);
-    el.className = 'status-bar';
-    el.textContent = '';
-  }
+  function clearStatus(id) { document.getElementById(id).className = 'status-bar'; }
 
   function isConfigured() {
     return APPS_SCRIPT_URL !== 'YOUR_APPS_SCRIPT_URL_HERE' && APPS_SCRIPT_URL.trim() !== '';
   }
 
   function buildURL(params) {
-    const base = APPS_SCRIPT_URL;
-    const qs = Object.entries(params)
-      .map(([k,v]) => encodeURIComponent(k) + '=' + encodeURIComponent(v ?? ''))
-      .join('&');
-    return base + '?' + qs;
-  }
-
-  // ─── API calls ────────────────────────────────
-  async function apiGet(params) {
-    const res = await fetch(buildURL(params), { redirect: 'follow' });
-    const json = await res.json();
-    if (json.error) throw new Error(json.error);
-    return json;
-  }
-
-  // ─── Load all data ────────────────────────────
-  async function loadAll() {
-    if (!isConfigured()) {
-      document.getElementById('configNotice').style.display = 'block';
-      renderLogs([]);
-      return;
-    }
-
-    setStatus('logStatus', 'loading', '⏳ Loading entries…');
-    setStatus('profileStatus', 'loading', '⏳ Loading profile…');
-
-    try {
-      const data = await apiGet({ action: 'getAll' });
-      allLogs = data.logs || [];
-      renderLogs(allLogs);
-      renderProfile(data.profile || {});
-      renderSkills(data.skills  || []);
-      clearStatus('logStatus');
-      clearStatus('profileStatus');
-    } catch (err) {
-      setStatus('logStatus',     'error', '⚠️ Could not load data. Check your Apps Script URL and deployment.');
-      setStatus('profileStatus', 'error', '⚠️ Could not load profile.');
-      console.error(err);
-    }
-  }
-
-  // ─── Render log entries ───────────────────────
-  function renderLogs(logs) {
-    const container = document.getElementById('logEntries');
-
-    if (!logs.length) {
-      container.innerHTML = `
-        <div class="empty-state">
-          <span class="icon">📖</span>
-          <p>No entries yet — add your first training log!</p>
-        </div>`;
-      return;
-    }
-
-    container.innerHTML = logs.map(log => {
-      const loggerClass = (log.Logger || '').toLowerCase() === 'vivian' ? 'vivian' : 'chris';
-      const notes = (log.KeyNotes || '').trim();
-
-      return `
-        <div class="log-card" data-row="${log._row}">
-          <div class="log-card-header">
-            <div class="log-meta">
-              <span class="logger-badge ${loggerClass}">${log.Logger || '—'}</span>
-              <span class="log-date">${formatDate(log.Date)}</span>
-              <span class="log-timestamp">Logged ${formatTimestamp(log.Timestamp)}</span>
-            </div>
-            <div class="log-card-actions">
-              <button class="btn btn-secondary edit-btn" data-row="${log._row}">✏️ Edit</button>
-            </div>
-          </div>
-          <div class="log-card-body">
-            <div class="log-fields">
-              <div class="log-field">
-                <label>Distance</label>
-                <span>${log.Distance || '—'}</span>
-              </div>
-              <div class="log-field">
-                <label>Reaction Cue / Trigger</label>
-                <span>${log.ReactionCue || '—'}</span>
-              </div>
-            </div>
-            ${notes ? `<div class="log-notes">${escapeHTML(notes)}</div>` : ''}
-          </div>
-        </div>`;
-    }).join('');
-
-    // Bind edit buttons
-    container.querySelectorAll('.edit-btn').forEach(btn => {
-      btn.addEventListener('click', () => openEditModal(parseInt(btn.dataset.row)));
-    });
+    const qs = Object.entries(params).map(([k,v]) => encodeURIComponent(k)+'='+encodeURIComponent(v??'')).join('&');
+    return APPS_SCRIPT_URL + '?' + qs;
   }
 
   function escapeHTML(str) {
     return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
   }
 
-  // ─── Render profile ───────────────────────────
-  function renderProfile(profile) {
-    const PROFILE_KEYS = [
-      "Dog's Name","Breed / Mix","Age","Weight","Sex / Neutered?","Owner",
-      "Training Start","Target Move Date"
-    ];
-    const PHILOSOPHY_KEYS = [
-      "Marker Word","Reward Type","Leash Method","Reactivity Method","Key Focus Areas"
-    ];
+  async function apiGet(params) {
+    const res  = await fetch(buildURL(params), { redirect: 'follow' });
+    const json = await res.json();
+    if (json.error) throw new Error(json.error);
+    return json;
+  }
 
-    const profileGrid = document.getElementById('profileGrid');
-    profileGrid.innerHTML = PROFILE_KEYS.map(k => `
-      <div class="profile-item">
-        <label>${k}</label>
-        <span>${profile[k] || '—'}</span>
-      </div>`).join('');
-
-    // Add philosophy section
-    const skillsCard = document.getElementById('skillsCard');
-    const philoCard = document.createElement('div');
-    philoCard.className = 'profile-card';
-    philoCard.innerHTML = `
-      <h2>🧠 Training Philosophy</h2>
-      <div class="profile-grid">
-        ${PHILOSOPHY_KEYS.map(k => `
-          <div class="profile-item" style="grid-column: 1/-1;">
-            <label>${k}</label>
-            <span>${profile[k] || '—'}</span>
-          </div>`).join('')}
-      </div>`;
-    // Insert before skills card if not already there
-    if (!document.getElementById('philoCard')) {
-      philoCard.id = 'philoCard';
-      skillsCard.parentNode.insertBefore(philoCard, skillsCard);
+  async function loadAll() {
+    if (!isConfigured()) {
+      document.getElementById('configNotice').style.display = 'block';
+      renderLogs([]);
+      return;
+    }
+    setStatus('logStatus',     'loading', '⏳ Loading entries…');
+    setStatus('profileStatus', 'loading', '⏳ Loading profile…');
+    try {
+      const data = await apiGet({ action: 'getAll' });
+      allLogs = data.logs || [];
+      renderLogs(allLogs);
+      renderProfile(data.profile || {});
+      renderSkills(data.skills   || []);
+      clearStatus('logStatus');
+      clearStatus('profileStatus');
+    } catch (err) {
+      setStatus('logStatus',     'error', '⚠️ Could not load entries. Check your Apps Script URL.');
+      setStatus('profileStatus', 'error', '⚠️ Could not load profile.');
     }
   }
 
-  // ─── Render skills ────────────────────────────
-  function renderSkills(skills) {
-    const container = document.getElementById('skillsTable');
-    if (!skills.length) { container.innerHTML = '<p style="color:var(--muted);font-style:italic;">No skills data.</p>'; return; }
+  function renderLogs(logs) {
+    const c = document.getElementById('logEntries');
+    if (!logs.length) {
+      c.innerHTML = `<div class="empty-state"><span class="icon">📋</span><p>No entries yet — tap + Add Entry to start logging.</p></div>`;
+      return;
+    }
+    c.innerHTML = logs.map(log => {
+      const cls = (log.Logger||'').toLowerCase() === 'vivian' ? 'vivian' : 'chris';
+      return `
+        <div class="log-card">
+          <div class="log-card-header">
+            <div class="log-meta">
+              <span class="logger-badge ${cls}">${log.Logger||'—'}</span>
+              <span class="log-date">${formatDate(log.Date)}</span>
+              <span class="log-timestamp">${formatTimestamp(log.Timestamp)}</span>
+            </div>
+            <button class="btn btn-ghost edit-btn" data-row="${log._row}">✏ Edit</button>
+          </div>
+          <div class="log-card-body">
+            <div class="log-fields">
+              <div class="log-field"><label>Distance</label><span>${log.Distance||'—'}</span></div>
+              <div class="log-field"><label>Reaction Cue / Trigger</label><span>${log.ReactionCue||'—'}</span></div>
+            </div>
+            ${(log.KeyNotes||'').trim() ? `<div class="log-notes">${escapeHTML((log.KeyNotes||'').trim())}</div>` : ''}
+          </div>
+        </div>`;
+    }).join('');
+    c.querySelectorAll('.edit-btn').forEach(btn => {
+      btn.addEventListener('click', () => openEditModal(parseInt(btn.dataset.row)));
+    });
+  }
 
-    container.innerHTML = `
+  function renderProfile(profile) {
+    const PROFILE_KEYS = ["Dog's Name","Breed / Mix","Age","Weight","Sex / Neutered?","Owner","Training Start","Target Move Date"];
+    const PHIL_KEYS    = ["Marker Word","Reward Type","Leash Method","Reactivity Method","Key Focus Areas"];
+
+    document.getElementById('profileGrid').innerHTML = PROFILE_KEYS.map(k => `
+      <div class="profile-item"><label>${k}</label><span>${profile[k]||'—'}</span></div>`).join('');
+
+    if (!document.getElementById('philoCard')) {
+      const card = document.createElement('div');
+      card.className = 'profile-card'; card.id = 'philoCard';
+      card.innerHTML = `<h2>Training Philosophy</h2><div class="profile-grid">
+        ${PHIL_KEYS.map(k => `<div class="profile-item" style="grid-column:1/-1"><label>${k}</label><span>${profile[k]||'—'}</span></div>`).join('')}
+      </div>`;
+      document.getElementById('skillsCard').parentNode.insertBefore(card, document.getElementById('skillsCard'));
+    }
+  }
+
+  function renderSkills(skills) {
+    const c = document.getElementById('skillsTable');
+    if (!skills.length) { c.innerHTML = '<p style="color:var(--white-40);font-size:.88rem;font-style:italic">No skills data.</p>'; return; }
+    c.innerHTML = `
       <table class="skills-table">
-        <thead>
-          <tr><th>Command / Skill</th><th>Solid?</th><th>Notes</th></tr>
-        </thead>
-        <tbody>
-          ${skills.map(s => {
-            const solidClass = s['Solid?'] === 'Y' ? 'skill-solid-y' : 'skill-solid-progress';
-            const solidLabel = s['Solid?'] === 'Y' ? '✓ Yes' : s['Solid?'];
-            return `<tr>
-              <td>${s['Command / Skill'] || ''}</td>
-              <td class="${solidClass}">${solidLabel}</td>
-              <td style="color:var(--muted);font-style:italic">${s['Notes'] || ''}</td>
-            </tr>`;
-          }).join('')}
-        </tbody>
+        <thead><tr><th>Command / Skill</th><th>Solid?</th><th>Notes</th></tr></thead>
+        <tbody>${skills.map(s => {
+          const cls   = s['Solid?'] === 'Y' ? 'skill-solid-y' : 'skill-solid-progress';
+          const label = s['Solid?'] === 'Y' ? '✓ Yes' : s['Solid?'];
+          return `<tr>
+            <td>${s['Command / Skill']||''}</td>
+            <td class="${cls}">${label}</td>
+            <td style="color:var(--white-40);font-size:.84rem;font-style:italic">${s['Notes']||''}</td>
+          </tr>`;
+        }).join('')}</tbody>
       </table>`;
   }
 
-  // ─── Modal: open for new entry ────────────────
   function openAddModal() {
     editingRow = null;
     document.getElementById('modalTitle').textContent = 'Add Entry';
-    document.getElementById('fLogger').value     = 'Chris';
-    document.getElementById('fDate').value       = today();
-    document.getElementById('fDistance').value   = '';
-    document.getElementById('fReactionCue').value= '';
-    document.getElementById('fKeyNotes').value   = '';
+    document.getElementById('fLogger').value      = 'Chris';
+    document.getElementById('fDate').value        = today();
+    document.getElementById('fDistance').value    = '';
+    document.getElementById('fReactionCue').value = '';
+    document.getElementById('fKeyNotes').value    = '';
     document.getElementById('modalOverlay').classList.add('open');
   }
 
-  // ─── Modal: open for edit ─────────────────────
   function openEditModal(row) {
     const log = allLogs.find(l => l._row === row);
     if (!log) return;
-
     editingRow = row;
     document.getElementById('modalTitle').textContent   = 'Edit Entry';
-    document.getElementById('fLogger').value            = log.Logger || 'Chris';
-    document.getElementById('fDate').value              = log.Date   || today();
+    document.getElementById('fLogger').value            = log.Logger      || 'Chris';
+    document.getElementById('fDate').value              = log.Date        || today();
     document.getElementById('fDistance').value          = log.Distance    || '';
     document.getElementById('fReactionCue').value       = log.ReactionCue || '';
     document.getElementById('fKeyNotes').value          = log.KeyNotes    || '';
     document.getElementById('modalOverlay').classList.add('open');
   }
 
-  function closeModal() {
-    document.getElementById('modalOverlay').classList.remove('open');
-  }
+  function closeModal() { document.getElementById('modalOverlay').classList.remove('open'); }
 
-  // ─── Save entry ───────────────────────────────
   async function saveEntry() {
-    const btn = document.getElementById('modalSave');
+    const btn    = document.getElementById('modalSave');
     const params = {
       logger:      document.getElementById('fLogger').value.trim(),
       date:        document.getElementById('fDate').value.trim(),
@@ -912,32 +775,25 @@
       reactionCue: document.getElementById('fReactionCue').value.trim(),
       keyNotes:    document.getElementById('fKeyNotes').value.trim(),
     };
-
     if (!params.date) { alert('Please select a training date.'); return; }
-
-    btn.disabled   = true;
-    btn.textContent = 'Saving…';
-
+    btn.disabled = true; btn.textContent = 'Saving…';
     try {
       if (editingRow) {
         await apiGet({ action: 'updateLog', _row: editingRow, ...params });
-        showToast('✅ Entry updated!');
+        showToast('✅ Entry updated');
       } else {
         await apiGet({ action: 'addLog', ...params });
-        showToast('✅ Entry saved!');
+        showToast('✅ Entry saved');
       }
       closeModal();
       await loadAll();
     } catch (err) {
       alert('⚠️ Save failed: ' + err.message);
-      console.error(err);
     } finally {
-      btn.disabled    = false;
-      btn.textContent = 'Save Entry';
+      btn.disabled = false; btn.textContent = 'Save Entry';
     }
   }
 
-  // ─── Tab switching ────────────────────────────
   document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -947,7 +803,6 @@
     });
   });
 
-  // ─── Wiring ───────────────────────────────────
   document.getElementById('addEntryBtn').addEventListener('click', openAddModal);
   document.getElementById('modalClose').addEventListener('click', closeModal);
   document.getElementById('modalCancel').addEventListener('click', closeModal);
@@ -956,7 +811,6 @@
     if (e.target === document.getElementById('modalOverlay')) closeModal();
   });
 
-  // ─── Init ─────────────────────────────────────
   loadAll();
 </script>
 </body>
