@@ -20,7 +20,6 @@
       --white-70: rgba(255,255,255,0.70);
       --white-40: rgba(255,255,255,0.40);
       --white-15: rgba(255,255,255,0.08);
-      --white-08: rgba(255,255,255,0.05);
       --border:   rgba(255,255,255,0.10);
       --border-2: rgba(255,255,255,0.06);
       --chris:    #3DD68C;
@@ -28,11 +27,11 @@
       --vivian:   #C084FC;
       --vivian-bg:rgba(192,132,252,0.12);
       --good:     #3DD68C;
-      --good-bg:  rgba(61,214,140,0.10);
       --warn:     #FACC15;
       --warn-bg:  rgba(250,204,21,0.10);
       --danger:   #F87171;
       --danger-bg:rgba(248,113,113,0.10);
+      --star:     #FACC15;
       --radius:   12px;
     }
 
@@ -48,7 +47,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* ── Header ── */
+    /* Header */
     header {
       background: var(--navy-800);
       border-bottom: 1px solid var(--border);
@@ -60,32 +59,13 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      backdrop-filter: blur(12px);
     }
 
-    .header-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .header-left { display: flex; align-items: center; gap: 12px; }
+    .header-paw  { font-size: 1.4rem; line-height: 1; }
+    .header-title { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; }
+    .header-sub   { font-size: 0.75rem; color: var(--white-40); margin-top: 1px; }
 
-    .header-paw { font-size: 1.4rem; line-height: 1; }
-
-    .header-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-
-    .header-sub {
-      font-size: 0.75rem;
-      color: var(--white-40);
-      font-weight: 400;
-      letter-spacing: 0.02em;
-      margin-top: 1px;
-    }
-
-    /* ── Tabs ── */
     .tabs { display: flex; gap: 4px; }
 
     .tab-btn {
@@ -104,7 +84,7 @@
     .tab-btn:hover  { color: var(--white-70); background: var(--white-15); }
     .tab-btn.active { color: var(--white);    background: var(--white-15); }
 
-    /* ── Main ── */
+    /* Main */
     main { max-width: 840px; margin: 0 auto; padding: 32px 20px 80px; }
 
     .tab-panel { display: none; }
@@ -119,18 +99,14 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
       flex-wrap: wrap;
       gap: 12px;
     }
 
-    .page-title {
-      font-size: 1.35rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
+    .page-title { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; }
 
-    /* ── Buttons ── */
+    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -174,7 +150,95 @@
 
     .btn-danger-ghost:hover { background: var(--danger-bg); border-color: var(--danger); }
 
-    /* ── Log cards ── */
+    /* Metric cards */
+    .metrics-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .metric-card {
+      background: var(--navy-700);
+      border: 1px solid var(--border-2);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+
+    .metric-env {
+      font-size: 0.67rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--white-40);
+      margin-bottom: 8px;
+    }
+
+    .metric-value {
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+
+    .metric-value.home-color    { color: var(--accent-2); }
+    .metric-value.neutral-color { color: var(--warn); }
+
+    .metric-stars { margin-top: 6px; font-size: 0.85rem; letter-spacing: 1px; }
+    .metric-count { font-size: 0.72rem; color: var(--white-40); margin-top: 5px; }
+
+    /* Time toggle */
+    .time-toggle-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 20px;
+    }
+
+    .time-toggle {
+      display: flex;
+      gap: 3px;
+      background: var(--navy-800);
+      border: 1px solid var(--border-2);
+      border-radius: 8px;
+      padding: 3px;
+    }
+
+    .time-toggle-btn {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 5px 11px;
+      background: none;
+      border: none;
+      color: var(--white-40);
+      cursor: pointer;
+      border-radius: 5px;
+      transition: all 0.15s;
+    }
+
+    .time-toggle-btn.active { background: var(--navy-400); color: var(--white); }
+
+    /* Stars */
+    .star-filled { color: var(--star); }
+    .star-empty  { color: rgba(255,255,255,0.15); }
+
+    .star-input { display: flex; gap: 4px; padding: 2px 0; }
+
+    .star-input-btn {
+      background: none;
+      border: none;
+      font-size: 1.6rem;
+      cursor: pointer;
+      color: rgba(255,255,255,0.18);
+      transition: color 0.1s, transform 0.1s;
+      padding: 0;
+      line-height: 1;
+    }
+
+    .star-input-btn.lit { color: var(--star); }
+    .star-input-btn:hover { transform: scale(1.15); }
+
+    /* Log cards */
     .log-card {
       background: var(--navy-700);
       border: 1px solid var(--border-2);
@@ -190,13 +254,13 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 16px 12px;
+      padding: 13px 16px 11px;
       border-bottom: 1px solid var(--border-2);
       flex-wrap: wrap;
       gap: 8px;
     }
 
-    .log-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .log-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .logger-badge {
       font-size: 0.7rem;
@@ -210,6 +274,18 @@
     .logger-badge.chris  { background: var(--chris-bg);  color: var(--chris); }
     .logger-badge.vivian { background: var(--vivian-bg); color: var(--vivian); }
 
+    .env-badge {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .env-badge.home    { background: rgba(79,142,247,0.15); color: var(--accent-2); }
+    .env-badge.neutral { background: rgba(250,204,21,0.12); color: var(--warn); }
+
     .log-date { font-size: 0.9rem; font-weight: 600; }
 
     .log-timestamp {
@@ -218,21 +294,9 @@
       color: var(--white-40);
     }
 
-    .log-card-body { padding: 14px 16px 16px; }
+    .log-rating { font-size: 0.88rem; letter-spacing: 1px; }
 
-    .log-fields { display: flex; gap: 24px; margin-bottom: 12px; flex-wrap: wrap; }
-
-    .log-field label {
-      display: block;
-      font-size: 0.67rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--white-40);
-      margin-bottom: 3px;
-    }
-
-    .log-field span { font-size: 0.88rem; color: var(--white-70); }
+    .log-card-body { padding: 13px 16px 15px; }
 
     .log-notes {
       background: var(--navy-600);
@@ -245,7 +309,7 @@
       border-left: 3px solid var(--accent);
     }
 
-    /* ── Modal ── */
+    /* Modal */
     .modal-overlay {
       display: none;
       position: fixed;
@@ -265,7 +329,7 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       width: 100%;
-      max-width: 580px;
+      max-width: 540px;
       max-height: 92vh;
       overflow-y: auto;
       box-shadow: 0 24px 80px rgba(0,0,0,0.6);
@@ -306,7 +370,7 @@
 
     .modal-body { padding: 20px 22px; }
 
-    .form-group { margin-bottom: 16px; }
+    .form-group { margin-bottom: 18px; }
 
     .form-group label {
       display: block;
@@ -315,7 +379,7 @@
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--white-40);
-      margin-bottom: 7px;
+      margin-bottom: 8px;
     }
 
     .form-group input,
@@ -357,7 +421,7 @@
       border-top: 1px solid var(--border-2);
     }
 
-    /* ── Profile ── */
+    /* Profile tab */
     .profile-card {
       background: var(--navy-700);
       border: 1px solid var(--border-2);
@@ -395,7 +459,6 @@
 
     .profile-item span { font-size: 0.9rem; color: var(--white-70); }
 
-    /* ── Skills table ── */
     .skills-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
 
     .skills-table th {
@@ -416,10 +479,9 @@
     }
 
     .skills-table tr:last-child td { border-bottom: none; }
-    .skill-solid-y        { color: var(--good)  !important; font-weight: 600; }
-    .skill-solid-progress { color: var(--warn)  !important; font-style: italic; }
+    .skill-solid-y        { color: var(--good) !important; font-weight: 600; }
+    .skill-solid-progress { color: var(--warn) !important; font-style: italic; }
 
-    /* ── Notes list ── */
     .notes-list { list-style: none; }
 
     .notes-list li {
@@ -433,19 +495,17 @@
     }
 
     .notes-list li:last-child { border-bottom: none; }
-    .notes-list li::before { content: '—'; color: var(--accent); font-weight: 700; flex-shrink: 0; }
+    .notes-list li::before { content: '--'; color: var(--accent); font-weight: 700; flex-shrink: 0; }
 
-    /* ── Empty state ── */
+    /* Empty / status */
     .empty-state { text-align: center; padding: 56px 20px; color: var(--white-40); }
     .empty-state .icon { font-size: 2.6rem; display: block; margin-bottom: 10px; }
     .empty-state p { font-size: 0.9rem; }
 
-    /* ── Status ── */
     .status-bar { font-size: 0.84rem; padding: 10px 14px; border-radius: 9px; margin-bottom: 18px; display: none; }
     .status-bar.loading { display: block; background: var(--warn-bg);   color: var(--warn);   border: 1px solid rgba(250,204,21,0.2); }
     .status-bar.error   { display: block; background: var(--danger-bg); color: var(--danger); border: 1px solid rgba(248,113,113,0.2); }
 
-    /* ── Config notice ── */
     .config-notice {
       background: rgba(250,204,21,0.07);
       border: 1px solid rgba(250,204,21,0.2);
@@ -466,7 +526,6 @@
       font-size: 0.82rem;
     }
 
-    /* ── Toast ── */
     .toast {
       position: fixed;
       bottom: 28px;
@@ -497,6 +556,7 @@
       .form-row { grid-template-columns: 1fr; }
       header { padding: 0 16px; }
       .header-sub { display: none; }
+      .metrics-row { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -518,7 +578,7 @@
 
 <main>
   <div class="config-notice" id="configNotice">
-    <strong>⚠️ Setup needed</strong>
+    <strong>Setup needed</strong>
     Open <code>index.html</code> and replace <code>YOUR_APPS_SCRIPT_URL_HERE</code> with your deployed Apps Script URL. See <code>README.md</code>.
   </div>
 
@@ -528,6 +588,32 @@
       <h1 class="page-title">Training Entries</h1>
       <button class="btn btn-primary" id="addEntryBtn">+ Add Entry</button>
     </div>
+
+    <!-- Metric cards -->
+    <div class="metrics-row">
+      <div class="metric-card">
+        <div class="metric-env">Home avg rating</div>
+        <div class="metric-value home-color" id="metricHome">--</div>
+        <div class="metric-stars" id="metricHomeStars"></div>
+        <div class="metric-count" id="metricHomeCount"></div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-env">Neutral avg rating</div>
+        <div class="metric-value neutral-color" id="metricNeutral">--</div>
+        <div class="metric-stars" id="metricNeutralStars"></div>
+        <div class="metric-count" id="metricNeutralCount"></div>
+      </div>
+    </div>
+
+    <!-- Time range toggle -->
+    <div class="time-toggle-row">
+      <div class="time-toggle">
+        <button class="time-toggle-btn active" data-range="all">All time</button>
+        <button class="time-toggle-btn"        data-range="30">30 days</button>
+        <button class="time-toggle-btn"        data-range="7">7 days</button>
+      </div>
+    </div>
+
     <div class="status-bar" id="logStatus"></div>
     <div id="logEntries"></div>
   </section>
@@ -586,12 +672,21 @@
       </div>
       <div class="form-row">
         <div class="form-group">
-          <label>Distance</label>
-          <input type="text" id="fDistance" placeholder="e.g. 3 car lengths" />
+          <label>Environment</label>
+          <select id="fEnvironment">
+            <option value="Home">Home</option>
+            <option value="Neutral">Neutral</option>
+          </select>
         </div>
         <div class="form-group">
-          <label>Reaction Cue / Trigger</label>
-          <input type="text" id="fReactionCue" placeholder="e.g. Dog inside dog park" />
+          <label>Session Rating</label>
+          <div class="star-input" id="starInput">
+            <button class="star-input-btn" data-val="1">&#9733;</button>
+            <button class="star-input-btn" data-val="2">&#9733;</button>
+            <button class="star-input-btn" data-val="3">&#9733;</button>
+            <button class="star-input-btn" data-val="4">&#9733;</button>
+            <button class="star-input-btn" data-val="5">&#9733;</button>
+          </div>
         </div>
       </div>
       <div class="form-group">
@@ -609,15 +704,19 @@
 <div class="toast" id="toast"></div>
 
 <script>
-  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwQfwMZGT5Gi-9gpDMO69Ck3BwVHtBYg7KqXW9jN9wz3SXHwlRWMk7gSbsw3inGKBdB/exec';
+  // CONFIG — replace with your Apps Script URL
+  const APPS_SCRIPT_URL = 'YOUR_APPS_SCRIPT_URL_HERE';
 
   let allLogs    = [];
   let editingRow = null;
+  let selectedRating = 0;
+  let activeRange = 'all'; // 'all' | '30' | '7'
 
+  // Helpers
   function today() { return new Date().toISOString().split('T')[0]; }
 
   function formatDate(iso) {
-    if (!iso) return '—';
+    if (!iso) return '--';
     const d = new Date(iso + (iso.includes('T') ? '' : 'T12:00:00'));
     return d.toLocaleDateString('en-US', { weekday:'short', year:'numeric', month:'short', day:'numeric' });
   }
@@ -655,6 +754,38 @@
     return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
   }
 
+  function renderStars(rating, size) {
+    const n = parseInt(rating, 10) || 0;
+    let html = '';
+    for (let i = 1; i <= 5; i++) {
+      html += `<span class="${i <= n ? 'star-filled' : 'star-empty'}" style="font-size:${size || '0.92rem'}">★</span>`;
+    }
+    return html;
+  }
+
+  // Star input
+  function setStarRating(val) {
+    selectedRating = val;
+    document.querySelectorAll('.star-input-btn').forEach(btn => {
+      btn.classList.toggle('lit', parseInt(btn.dataset.val) <= val);
+    });
+  }
+
+  document.querySelectorAll('.star-input-btn').forEach(btn => {
+    btn.addEventListener('click', () => setStarRating(parseInt(btn.dataset.val)));
+    btn.addEventListener('mouseenter', () => {
+      const hov = parseInt(btn.dataset.val);
+      document.querySelectorAll('.star-input-btn').forEach(b => {
+        b.style.color = parseInt(b.dataset.val) <= hov ? 'var(--star)' : '';
+      });
+    });
+    btn.addEventListener('mouseleave', () => {
+      document.querySelectorAll('.star-input-btn').forEach(b => { b.style.color = ''; });
+      setStarRating(selectedRating); // restore
+    });
+  });
+
+  // API
   async function apiGet(params) {
     const res  = await fetch(buildURL(params), { redirect: 'follow' });
     const json = await res.json();
@@ -662,28 +793,59 @@
     return json;
   }
 
+  // Load all
   async function loadAll() {
     if (!isConfigured()) {
       document.getElementById('configNotice').style.display = 'block';
       renderLogs([]);
       return;
     }
-    setStatus('logStatus',     'loading', '⏳ Loading entries…');
-    setStatus('profileStatus', 'loading', '⏳ Loading profile…');
+    setStatus('logStatus',     'loading', 'Loading entries…');
+    setStatus('profileStatus', 'loading', 'Loading profile…');
     try {
       const data = await apiGet({ action: 'getAll' });
       allLogs = data.logs || [];
       renderLogs(allLogs);
+      updateMetrics();
       renderProfile(data.profile || {});
       renderSkills(data.skills   || []);
       clearStatus('logStatus');
       clearStatus('profileStatus');
     } catch (err) {
-      setStatus('logStatus',     'error', '⚠️ Could not load entries. Check your Apps Script URL.');
-      setStatus('profileStatus', 'error', '⚠️ Could not load profile.');
+      setStatus('logStatus',     'error', 'Could not load entries. Check your Apps Script URL.');
+      setStatus('profileStatus', 'error', 'Could not load profile.');
     }
   }
 
+  // Filter logs by time range
+  function filterByRange(logs, range) {
+    if (range === 'all') return logs;
+    const days = parseInt(range, 10);
+    const cutoff = new Date();
+    cutoff.setDate(cutoff.getDate() - days);
+    return logs.filter(log => {
+      if (!log.Date) return false;
+      const d = new Date(log.Date + (log.Date.includes('T') ? '' : 'T12:00:00'));
+      return d >= cutoff;
+    });
+  }
+
+  // Metric cards
+  function updateMetrics() {
+    const filtered = filterByRange(allLogs, activeRange);
+    ['Home', 'Neutral'].forEach(env => {
+      const envLogs = filtered.filter(l => l.Environment === env && l.Rating);
+      const ratings = envLogs.map(l => parseFloat(l.Rating)).filter(r => !isNaN(r));
+      const avg = ratings.length ? (ratings.reduce((a,b) => a+b, 0) / ratings.length) : null;
+      const key = env.toLowerCase();
+
+      document.getElementById('metric' + env).textContent = avg !== null ? avg.toFixed(1) : '--';
+      document.getElementById('metric' + env + 'Stars').innerHTML = avg !== null ? renderStars(Math.round(avg), '0.85rem') : '';
+      document.getElementById('metric' + env + 'Count').textContent = ratings.length ? `${ratings.length} session${ratings.length !== 1 ? 's' : ''}` : 'No data';
+    });
+  }
+
+  // Render logs
   function renderLogs(logs) {
     const c = document.getElementById('logEntries');
     if (!logs.length) {
@@ -691,27 +853,27 @@
       return;
     }
     c.innerHTML = logs.map(log => {
-      const cls = (log.Logger||'').toLowerCase() === 'vivian' ? 'vivian' : 'chris';
+      const loggerCls = (log.Logger||'').toLowerCase() === 'vivian' ? 'vivian' : 'chris';
+      const envCls    = (log.Environment||'').toLowerCase() === 'home' ? 'home' : 'neutral';
+      const envLabel  = log.Environment || '--';
       return `
         <div class="log-card">
           <div class="log-card-header">
             <div class="log-meta">
-              <span class="logger-badge ${cls}">${log.Logger||'—'}</span>
+              <span class="logger-badge ${loggerCls}">${log.Logger||'--'}</span>
+              <span class="env-badge ${envCls}">${envLabel}</span>
               <span class="log-date">${formatDate(log.Date)}</span>
               <span class="log-timestamp">${formatTimestamp(log.Timestamp)}</span>
             </div>
-            <div style="display:flex;gap:6px">
-              <button class="btn btn-ghost edit-btn" data-row="${log._row}">✏ Edit</button>
-              <button class="btn btn-danger-ghost delete-btn" data-row="${log._row}">🗑 Delete</button>
+            <div style="display:flex;align-items:center;gap:10px">
+              <span class="log-rating">${renderStars(log.Rating)}</span>
+              <div style="display:flex;gap:6px">
+                <button class="btn btn-ghost edit-btn" data-row="${log._row}">✏ Edit</button>
+                <button class="btn btn-danger-ghost delete-btn" data-row="${log._row}">🗑 Delete</button>
+              </div>
             </div>
           </div>
-          <div class="log-card-body">
-            <div class="log-fields">
-              <div class="log-field"><label>Distance</label><span>${log.Distance||'—'}</span></div>
-              <div class="log-field"><label>Reaction Cue / Trigger</label><span>${log.ReactionCue||'—'}</span></div>
-            </div>
-            ${(log.KeyNotes||'').trim() ? `<div class="log-notes">${escapeHTML((log.KeyNotes||'').trim())}</div>` : ''}
-          </div>
+          ${(log.KeyNotes||'').trim() ? `<div class="log-card-body"><div class="log-notes">${escapeHTML((log.KeyNotes||'').trim())}</div></div>` : ''}
         </div>`;
     }).join('');
     c.querySelectorAll('.edit-btn').forEach(btn => {
@@ -722,23 +884,25 @@
     });
   }
 
+  // Render profile
   function renderProfile(profile) {
     const PROFILE_KEYS = ["Dog's Name","Breed / Mix","Age","Weight","Sex / Neutered?","Owner","Training Start","Target Move Date"];
     const PHIL_KEYS    = ["Marker Word","Reward Type","Leash Method","Reactivity Method","Key Focus Areas"];
 
-    document.getElementById('profileGrid').innerHTML = PROFILE_KEYS.map(k => `
-      <div class="profile-item"><label>${k}</label><span>${profile[k]||'—'}</span></div>`).join('');
+    document.getElementById('profileGrid').innerHTML = PROFILE_KEYS.map(k =>
+      `<div class="profile-item"><label>${k}</label><span>${profile[k]||'--'}</span></div>`).join('');
 
     if (!document.getElementById('philoCard')) {
       const card = document.createElement('div');
       card.className = 'profile-card'; card.id = 'philoCard';
       card.innerHTML = `<h2>Training Philosophy</h2><div class="profile-grid">
-        ${PHIL_KEYS.map(k => `<div class="profile-item" style="grid-column:1/-1"><label>${k}</label><span>${profile[k]||'—'}</span></div>`).join('')}
+        ${PHIL_KEYS.map(k => `<div class="profile-item" style="grid-column:1/-1"><label>${k}</label><span>${profile[k]||'--'}</span></div>`).join('')}
       </div>`;
       document.getElementById('skillsCard').parentNode.insertBefore(card, document.getElementById('skillsCard'));
     }
   }
 
+  // Render skills
   function renderSkills(skills) {
     const c = document.getElementById('skillsTable');
     if (!skills.length) { c.innerHTML = '<p style="color:var(--white-40);font-size:.88rem;font-style:italic">No skills data.</p>'; return; }
@@ -757,14 +921,15 @@
       </table>`;
   }
 
+  // Modal
   function openAddModal() {
     editingRow = null;
-    document.getElementById('modalTitle').textContent = 'Add Entry';
-    document.getElementById('fLogger').value      = 'Chris';
-    document.getElementById('fDate').value        = today();
-    document.getElementById('fDistance').value    = '';
-    document.getElementById('fReactionCue').value = '';
-    document.getElementById('fKeyNotes').value    = '';
+    document.getElementById('modalTitle').textContent   = 'Add Entry';
+    document.getElementById('fLogger').value            = 'Chris';
+    document.getElementById('fDate').value              = today();
+    document.getElementById('fEnvironment').value       = 'Home';
+    document.getElementById('fKeyNotes').value          = '';
+    setStarRating(0);
     document.getElementById('modalOverlay').classList.add('open');
   }
 
@@ -775,9 +940,9 @@
     document.getElementById('modalTitle').textContent   = 'Edit Entry';
     document.getElementById('fLogger').value            = log.Logger      || 'Chris';
     document.getElementById('fDate').value              = log.Date        || today();
-    document.getElementById('fDistance').value          = log.Distance    || '';
-    document.getElementById('fReactionCue').value       = log.ReactionCue || '';
+    document.getElementById('fEnvironment').value       = log.Environment || 'Home';
     document.getElementById('fKeyNotes').value          = log.KeyNotes    || '';
+    setStarRating(parseInt(log.Rating, 10) || 0);
     document.getElementById('modalOverlay').classList.add('open');
   }
 
@@ -788,13 +953,12 @@
     if (!log) return;
     const label = formatDate(log.Date) + (log.Logger ? ' · ' + log.Logger : '');
     if (!confirm(`Delete entry: "${label}"?\n\nThis cannot be undone.`)) return;
-
     try {
       await apiGet({ action: 'deleteLog', _row: row });
       showToast('🗑 Entry deleted');
       await loadAll();
     } catch (err) {
-      alert('⚠️ Delete failed: ' + err.message);
+      alert('Delete failed: ' + err.message);
     }
   }
 
@@ -803,8 +967,8 @@
     const params = {
       logger:      document.getElementById('fLogger').value.trim(),
       date:        document.getElementById('fDate').value.trim(),
-      distance:    document.getElementById('fDistance').value.trim(),
-      reactionCue: document.getElementById('fReactionCue').value.trim(),
+      environment: document.getElementById('fEnvironment').value.trim(),
+      rating:      selectedRating,
       keyNotes:    document.getElementById('fKeyNotes').value.trim(),
     };
     if (!params.date) { alert('Please select a training date.'); return; }
@@ -820,12 +984,13 @@
       closeModal();
       await loadAll();
     } catch (err) {
-      alert('⚠️ Save failed: ' + err.message);
+      alert('Save failed: ' + err.message);
     } finally {
       btn.disabled = false; btn.textContent = 'Save Entry';
     }
   }
 
+  // Tab switching
   document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -835,6 +1000,17 @@
     });
   });
 
+  // Time range toggle
+  document.querySelectorAll('.time-toggle-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.time-toggle-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeRange = btn.dataset.range;
+      updateMetrics();
+    });
+  });
+
+  // Wiring
   document.getElementById('addEntryBtn').addEventListener('click', openAddModal);
   document.getElementById('modalClose').addEventListener('click', closeModal);
   document.getElementById('modalCancel').addEventListener('click', closeModal);
