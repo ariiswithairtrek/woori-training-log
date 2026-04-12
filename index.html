@@ -286,6 +286,19 @@
     .env-badge.home    { background: rgba(79,142,247,0.15); color: var(--accent-2); }
     .env-badge.neutral { background: rgba(250,204,21,0.12); color: var(--warn); }
 
+    .diff-badge {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .diff-badge.high   { background: rgba(248,113,113,0.12); color: var(--danger); }
+    .diff-badge.medium { background: rgba(251,146,60,0.12);  color: #FB923C; }
+    .diff-badge.low    { background: rgba(61,214,140,0.12);  color: var(--good); }
+
     .log-date { font-size: 0.9rem; font-weight: 600; }
 
     .log-timestamp {
@@ -670,12 +683,21 @@
           <input type="date" id="fDate" />
         </div>
       </div>
-      <div class="form-row">
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
         <div class="form-group">
           <label>Environment</label>
           <select id="fEnvironment">
             <option value="Home">Home</option>
             <option value="Neutral">Neutral</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Difficulty</label>
+          <select id="fDifficulty">
+            <option value="">-- Select --</option>
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
           </select>
         </div>
         <div class="form-group">
@@ -705,7 +727,7 @@
 
 <script>
   // CONFIG — replace with your Apps Script URL
-  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwQfwMZGT5Gi-9gpDMO69Ck3BwVHtBYg7KqXW9jN9wz3SXHwlRWMk7gSbsw3inGKBdB/exec';
+  const APPS_SCRIPT_URL = 'YOUR_APPS_SCRIPT_URL_HERE';
 
   let allLogs    = [];
   let editingRow = null;
@@ -856,12 +878,15 @@
       const loggerCls = (log.Logger||'').toLowerCase() === 'vivian' ? 'vivian' : 'chris';
       const envCls    = (log.Environment||'').toLowerCase() === 'home' ? 'home' : 'neutral';
       const envLabel  = log.Environment || '--';
+      const diff      = (log.Difficulty || '').toLowerCase();
+      const diffBadge = diff ? `<span class="diff-badge ${diff}">${log.Difficulty}</span>` : '';
       return `
         <div class="log-card">
           <div class="log-card-header">
             <div class="log-meta">
               <span class="logger-badge ${loggerCls}">${log.Logger||'--'}</span>
               <span class="env-badge ${envCls}">${envLabel}</span>
+              ${diffBadge}
               <span class="log-date">${formatDate(log.Date)}</span>
               <span class="log-timestamp">${formatTimestamp(log.Timestamp)}</span>
             </div>
@@ -928,6 +953,7 @@
     document.getElementById('fLogger').value            = 'Chris';
     document.getElementById('fDate').value              = today();
     document.getElementById('fEnvironment').value       = 'Home';
+    document.getElementById('fDifficulty').value        = '';
     document.getElementById('fKeyNotes').value          = '';
     setStarRating(0);
     document.getElementById('modalOverlay').classList.add('open');
@@ -941,6 +967,7 @@
     document.getElementById('fLogger').value            = log.Logger      || 'Chris';
     document.getElementById('fDate').value              = log.Date        || today();
     document.getElementById('fEnvironment').value       = log.Environment || 'Home';
+    document.getElementById('fDifficulty').value        = log.Difficulty  || '';
     document.getElementById('fKeyNotes').value          = log.KeyNotes    || '';
     setStarRating(parseInt(log.Rating, 10) || 0);
     document.getElementById('modalOverlay').classList.add('open');
@@ -968,6 +995,7 @@
       logger:      document.getElementById('fLogger').value.trim(),
       date:        document.getElementById('fDate').value.trim(),
       environment: document.getElementById('fEnvironment').value.trim(),
+      difficulty:  document.getElementById('fDifficulty').value.trim(),
       rating:      selectedRating,
       keyNotes:    document.getElementById('fKeyNotes').value.trim(),
     };
